@@ -1,0 +1,27 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class PsychologicalAnalysis(BaseModel):
+    fixture_id: int = Field(gt=0)
+
+    home_team_id: int = Field(gt=0)
+    away_team_id: int = Field(gt=0)
+
+    home_confidence: float = Field(default=0, ge=0, le=100)
+    away_confidence: float = Field(default=0, ge=0, le=100)
+
+    home_pressure: float = Field(default=0, ge=0, le=100)
+    away_pressure: float = Field(default=0, ge=0, le=100)
+
+    home_morale: float = Field(default=0, ge=0, le=100)
+    away_morale: float = Field(default=0, ge=0, le=100)
+
+    psychological_advantages: list[str] = Field(default_factory=list)
+    psychological_risks: list[str] = Field(default_factory=list)
+
+    summary: str | None = None
+
+    analyzed_at: datetime
+    model_version: str
