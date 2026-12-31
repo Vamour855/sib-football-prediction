@@ -1,0 +1,23 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class DataSource(BaseModel):
+    source_id: int = Field(gt=0)
+    name: str
+
+    provider: str
+    endpoint: str | None = None
+
+    is_active: bool = True
+    reliability_score: float = Field(default=0, ge=0, le=100)
+
+    last_successful_sync: datetime | None = None
+    last_failed_sync: datetime | None = None
+
+    total_requests: int = Field(default=0, ge=0)
+    failed_requests: int = Field(default=0, ge=0)
+
+    created_at: datetime
+    updated_at: datetime
