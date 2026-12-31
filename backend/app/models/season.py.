@@ -1,0 +1,17 @@
+from datetime import date
+
+from pydantic import BaseModel, Field
+
+
+class Season(BaseModel):
+    season_id: int = Field(gt=0)
+    competition_id: int = Field(gt=0)
+
+    year: int = Field(ge=1900)
+    start_date: date | None = None
+    end_date: date | None = None
+
+    is_current: bool = False
+    is_completed: bool = False
+
+    source: str = "api-football"
