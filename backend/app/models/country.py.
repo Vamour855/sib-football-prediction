@@ -1,0 +1,15 @@
+from pydantic import BaseModel, Field
+
+
+class Country(BaseModel):
+    country_id: int = Field(gt=0)
+    name: str
+    code: str | None = None
+
+    flag_url: str | None = None
+    continent: str | None = None
+
+    number_of_leagues: int = Field(default=0, ge=0)
+    is_active: bool = True
+
+    source: str = "api-football"
