@@ -1,0 +1,19 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class MatchOdds(BaseModel):
+    odds_id: int = Field(gt=0)
+    fixture_id: int = Field(gt=0)
+    bookmaker_id: int = Field(gt=0)
+
+    bookmaker_name: str
+    market_name: str
+    selection: str
+
+    odd_value: float = Field(gt=1)
+    is_active: bool = True
+
+    recorded_at: datetime
+    source: str = "api-football"
