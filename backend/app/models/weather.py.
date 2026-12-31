@@ -1,0 +1,17 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class MatchWeather(BaseModel):
+    fixture_id: int = Field(gt=0)
+
+    temperature_celsius: float | None = None
+    humidity_percentage: float | None = Field(default=None, ge=0, le=100)
+    wind_speed_kmh: float | None = Field(default=None, ge=0)
+
+    weather_condition: str | None = None
+    precipitation_probability: float | None = Field(default=None, ge=0, le=100)
+
+    recorded_at: datetime
+    source: str
