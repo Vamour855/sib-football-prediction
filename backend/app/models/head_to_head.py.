@@ -1,0 +1,24 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class HeadToHead(BaseModel):
+    fixture_id: int = Field(gt=0)
+
+    home_team_id: int = Field(gt=0)
+    away_team_id: int = Field(gt=0)
+
+    total_matches: int = Field(default=0, ge=0)
+
+    home_wins: int = Field(default=0, ge=0)
+    draws: int = Field(default=0, ge=0)
+    away_wins: int = Field(default=0, ge=0)
+
+    home_goals_scored: int = Field(default=0, ge=0)
+    away_goals_scored: int = Field(default=0, ge=0)
+
+    last_matches: list[dict] = Field(default_factory=list)
+
+    analyzed_at: datetime
+    source: str = "api-football"
