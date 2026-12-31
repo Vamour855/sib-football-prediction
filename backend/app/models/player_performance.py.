@@ -1,0 +1,31 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class PlayerPerformance(BaseModel):
+    fixture_id: int = Field(gt=0)
+    player_id: int = Field(gt=0)
+    team_id: int = Field(gt=0)
+
+    minutes_played: int = Field(default=0, ge=0)
+    goals: int = Field(default=0, ge=0)
+    assists: int = Field(default=0, ge=0)
+
+    total_shots: int = Field(default=0, ge=0)
+    shots_on_target: int = Field(default=0, ge=0)
+
+    passes_completed: int = Field(default=0, ge=0)
+    key_passes: int = Field(default=0, ge=0)
+
+    tackles: int = Field(default=0, ge=0)
+    interceptions: int = Field(default=0, ge=0)
+    duels_won: int = Field(default=0, ge=0)
+
+    yellow_cards: int = Field(default=0, ge=0)
+    red_cards: int = Field(default=0, ge=0)
+
+    rating: float | None = Field(default=None, ge=0, le=10)
+
+    recorded_at: datetime
+    source: str = "api-football"
