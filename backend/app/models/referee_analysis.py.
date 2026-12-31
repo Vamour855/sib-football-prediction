@@ -1,0 +1,22 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class RefereeAnalysis(BaseModel):
+    fixture_id: int = Field(gt=0)
+    referee_id: int = Field(gt=0)
+
+    matches_officiated: int = Field(default=0, ge=0)
+
+    average_yellow_cards: float = Field(default=0, ge=0)
+    average_red_cards: float = Field(default=0, ge=0)
+    average_penalties: float = Field(default=0, ge=0)
+    average_fouls: float = Field(default=0, ge=0)
+
+    strictness_score: float = Field(default=0, ge=0, le=100)
+    var_intervention_rate: float = Field(default=0, ge=0, le=100)
+
+    assessment: str | None = None
+    analyzed_at: datetime
+    source: str = "api-football"
