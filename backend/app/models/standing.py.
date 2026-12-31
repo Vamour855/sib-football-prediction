@@ -1,0 +1,25 @@
+from pydantic import BaseModel, Field
+
+
+class LeagueStanding(BaseModel):
+    league_id: int = Field(gt=0)
+    season: int = Field(ge=1900)
+    team_id: int = Field(gt=0)
+    team_name: str
+
+    position: int = Field(ge=1)
+    points: int = Field(ge=0)
+    played: int = Field(ge=0)
+
+    wins: int = Field(ge=0)
+    draws: int = Field(ge=0)
+    losses: int = Field(ge=0)
+
+    goals_for: int = Field(ge=0)
+    goals_against: int = Field(ge=0)
+    goal_difference: int
+
+    form: str | None = None
+    description: str | None = None
+
+    source: str = "api-football"
