@@ -1,0 +1,30 @@
+from datetime import datetime
+from enum import Enum
+
+from pydantic import BaseModel, Field
+
+
+class DataQualityStatus(str, Enum):
+    VALID = "valid"
+    WARNING = "warning"
+    INVALID = "invalid"
+    MISSING = "missing"
+
+
+class DataQuality(BaseModel):
+    quality_id: int = Field(gt=0)
+    fixture_id: int = Field(gt=0)
+
+    source_name: str
+    status: DataQualityStatus
+
+    reliability_score: float = Field(ge=0, le=100)
+
+    missing_fields: list[str] = Field(default_factory=list)
+    inconsistent_fields: list[str] = Field(default_factory=list)
+    detected_errors: list[str] = Field(default_factory=list)
+
+    correction_applied: bool = False
+    verification_notes: str | None = None
+
+    checked_at: datetime
