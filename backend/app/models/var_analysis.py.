@@ -1,0 +1,26 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class VARAnalysis(BaseModel):
+    fixture_id: int = Field(gt=0)
+
+    var_referee_name: str | None = None
+    avar_referee_name: str | None = None
+
+    var_interventions: int = Field(default=0, ge=0)
+    penalties_awarded_after_var: int = Field(default=0, ge=0)
+    penalties_overturned: int = Field(default=0, ge=0)
+
+    goals_confirmed_after_var: int = Field(default=0, ge=0)
+    goals_disallowed_after_var: int = Field(default=0, ge=0)
+
+    offsides_confirmed_by_var: int = Field(default=0, ge=0)
+    offsides_overturned_by_var: int = Field(default=0, ge=0)
+
+    var_impact_score: float = Field(default=0, ge=0, le=100)
+
+    summary: str | None = None
+    analyzed_at: datetime
+    source: str = "api-football"
