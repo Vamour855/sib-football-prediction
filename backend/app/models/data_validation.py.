@@ -1,0 +1,29 @@
+from datetime import datetime
+from enum import Enum
+
+from pydantic import BaseModel, Field
+
+
+class ValidationStatus(str, Enum):
+    PENDING = "pending"
+    VALID = "valid"
+    INVALID = "invalid"
+    REQUIRES_REVIEW = "requires_review"
+
+
+class DataValidation(BaseModel):
+    validation_id: int = Field(gt=0)
+    fixture_id: int = Field(gt=0)
+
+    field_name: str
+    original_value: str | None = None
+    validated_value: str | None = None
+
+    status: ValidationStatus
+    validation_rule: str
+
+    error_message: str | None = None
+    correction_applied: bool = False
+
+    validated_at: datetime
+    source: str
