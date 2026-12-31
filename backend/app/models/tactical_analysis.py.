@@ -1,0 +1,29 @@
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+
+class TacticalAnalysis(BaseModel):
+    fixture_id: int = Field(gt=0)
+
+    home_formation: str | None = None
+    away_formation: str | None = None
+
+    home_tactical_style: str | None = None
+    away_tactical_style: str | None = None
+
+    home_pressing_level: float = Field(default=0, ge=0, le=100)
+    away_pressing_level: float = Field(default=0, ge=0, le=100)
+
+    home_defensive_line: str | None = None
+    away_defensive_line: str | None = None
+
+    home_counter_attack_strength: float = Field(default=0, ge=0, le=100)
+    away_counter_attack_strength: float = Field(default=0, ge=0, le=100)
+
+    tactical_advantages: list[str] = Field(default_factory=list)
+    tactical_risks: list[str] = Field(default_factory=list)
+
+    analysis_summary: str | None = None
+    analyzed_at: datetime
+    model_version: str
