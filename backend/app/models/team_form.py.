@@ -1,0 +1,28 @@
+from datetime import date
+
+from pydantic import BaseModel, Field
+
+
+class TeamForm(BaseModel):
+    team_id: int = Field(gt=0)
+    team_name: str
+
+    matches_analyzed: int = Field(default=0, ge=0)
+    last_5_results: list[str] = Field(default_factory=list)
+    last_10_results: list[str] = Field(default_factory=list)
+
+    goals_scored: int = Field(default=0, ge=0)
+    goals_conceded: int = Field(default=0, ge=0)
+
+    home_wins: int = Field(default=0, ge=0)
+    home_draws: int = Field(default=0, ge=0)
+    home_losses: int = Field(default=0, ge=0)
+
+    away_wins: int = Field(default=0, ge=0)
+    away_draws: int = Field(default=0, ge=0)
+    away_losses: int = Field(default=0, ge=0)
+
+    form_rating: float = Field(default=0, ge=0, le=100)
+
+    last_updated: date
+    source: str = "api-football"
