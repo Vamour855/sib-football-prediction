@@ -1,0 +1,17 @@
+from pydantic import BaseModel, Field
+
+
+class Competition(BaseModel):
+    competition_id: int = Field(gt=0)
+    name: str
+    country: str
+
+    competition_type: str
+    season: int = Field(ge=1900)
+
+    number_of_teams: int = Field(default=0, ge=0)
+    is_international: bool = False
+    is_current: bool = True
+
+    logo_url: str | None = None
+    source: str = "api-football"
